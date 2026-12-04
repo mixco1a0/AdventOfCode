@@ -4,7 +4,7 @@
 		"prefix": "aoctesttemplate",
 		"description": "Create a new test suite for a specific IDaySolution",
 		"body": [
-			"using AoC.Solid.Core;",
+			"using AoC.Solid.Core.Input;",
 			"using AoC.Solid.Core.Interfaces;",
 			"using AoC.Solid.Services;",
 			"using AoC.Solid.Solutions.${TM_DIRECTORY/^.+[\\\\\\/](.*)$/$1/};",
@@ -30,6 +30,7 @@
 			"        Assert.Equal(expectedOutput, output);",
 			"    }",
 			"",
+			"/*",
 			"    [Fact]",
 			"    public void PartOneInput()",
 			"    {",
@@ -42,6 +43,7 @@
 			"",
 			"        Assert.Equal(expectedOutput, output);",
 			"    }",
+			"*/",
 			"#endregion",
 			"",
 			"#region Part Two",
@@ -58,6 +60,7 @@
 			"        Assert.Equal(expectedOutput, output);",
 			"    }",
 			"",
+			"/*",
 			"    [Fact]",
 			"    public void PartTwoInput()",
 			"    {",
@@ -70,6 +73,7 @@
 			"",
 			"        Assert.Equal(expectedOutput, output);",
 			"    }",
+			"*/",
 			"#endregion",
 			"}"
 		]
