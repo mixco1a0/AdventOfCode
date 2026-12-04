@@ -10,8 +10,8 @@ internal class EntryPoint
     static void Main(string[] args)
     {
         bool writeOutputFiles = true;
-        int year = 2015;
-        int day = 3;
+        int year = 2026;
+        int day = 1;
 
         IStringInputProvider stringInputProvider = InputService.GetInputProvider(year, day);
         IDaySolution? daySolution = DayService.GetDaySolution(year, day);
