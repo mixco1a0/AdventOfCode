@@ -11,7 +11,7 @@ internal class EntryPoint
     {
         bool writeOutputFiles = true;
         int year = 2026;
-        int day = 1;
+        int day = 2;
 
         IStringInputProvider stringInputProvider = InputService.GetInputProvider(year, day);
         IDaySolution? daySolution = DayService.GetDaySolution(year, day);
