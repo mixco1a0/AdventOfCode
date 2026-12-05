@@ -11,17 +11,21 @@ public class Day02Tests
     private readonly int _year = 2026;
 
 #region Part One
+    private static void PartOneTestShared(string rawInput, string expectedOutput)
+    {
+        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
+        Day02Solution daySolution = new();
+        string actualOutput = daySolution.SolvePart1(stringInputProvider);
+
+        Assert.Equal(expectedOutput, actualOutput);
+    }
+
     [Fact]
     public void PartOneTest1()
     {
         const string rawInput = @"obbvb";
         const string expectedOutput = "16";
-
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
-        Day02Solution daySolution = new();
-        string output = daySolution.SolvePart1(stringInputProvider);
-
-        Assert.Equal(expectedOutput, output);
+        PartOneTestShared(rawInput, expectedOutput);
     }
 
     [Fact]
@@ -29,12 +33,7 @@ public class Day02Tests
     {
         const string rawInput = @"roygbv";
         const string expectedOutput = "11";
-
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
-        Day02Solution daySolution = new();
-        string output = daySolution.SolvePart1(stringInputProvider);
-
-        Assert.Equal(expectedOutput, output);
+        PartOneTestShared(rawInput, expectedOutput);
     }
 
     [Fact]
@@ -42,12 +41,7 @@ public class Day02Tests
     {
         const string rawInput = @"vbgyor";
         const string expectedOutput = "30";
-
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
-        Day02Solution daySolution = new();
-        string output = daySolution.SolvePart1(stringInputProvider);
-
-        Assert.Equal(expectedOutput, output);
+        PartOneTestShared(rawInput, expectedOutput);
     }
 
     [Fact]
@@ -55,12 +49,7 @@ public class Day02Tests
     {
         const string rawInput = @"vvvvvv";
         const string expectedOutput = "35";
-
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
-        Day02Solution daySolution = new();
-        string output = daySolution.SolvePart1(stringInputProvider);
-
-        Assert.Equal(expectedOutput, output);
+        PartOneTestShared(rawInput, expectedOutput);
     }
 
     [Fact]
@@ -78,17 +67,21 @@ public class Day02Tests
 #endregion
 
 #region Part Two
+    private static void PartTwoTestShared(string rawInput, string expectedOutput)
+    {
+        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
+        Day02Solution daySolution = new();
+        string actualOutput = daySolution.SolvePart2(stringInputProvider);
+
+        Assert.Equal(expectedOutput, actualOutput);
+    }
+
     [Fact]
     public void PartTwoTest1()
     {
         const string rawInput = @"rybryb";
         const string expectedOutput = "32";
-
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
-        Day02Solution daySolution = new();
-        string output = daySolution.SolvePart2(stringInputProvider);
-
-        Assert.Equal(expectedOutput, output);
+        PartTwoTestShared(rawInput, expectedOutput);
     }
 
     [Fact]
@@ -96,12 +89,7 @@ public class Day02Tests
     {
         const string rawInput = @"vrvbvg";
         const string expectedOutput = "33";
-
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
-        Day02Solution daySolution = new();
-        string output = daySolution.SolvePart2(stringInputProvider);
-
-        Assert.Equal(expectedOutput, output);
+        PartTwoTestShared(rawInput, expectedOutput);
     }
 
     [Fact]
@@ -109,12 +97,7 @@ public class Day02Tests
     {
         const string rawInput = @"groovyyoyo";
         const string expectedOutput = "55";
-
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
-        Day02Solution daySolution = new();
-        string output = daySolution.SolvePart2(stringInputProvider);
-
-        Assert.Equal(expectedOutput, output);
+        PartTwoTestShared(rawInput, expectedOutput);
     }
 
     [Fact]
@@ -122,12 +105,7 @@ public class Day02Tests
     {
         const string rawInput = @"roygbvroygbvroygbv";
         const string expectedOutput = "103";
-
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
-        Day02Solution daySolution = new();
-        string output = daySolution.SolvePart2(stringInputProvider);
-
-        Assert.Equal(expectedOutput, output);
+        PartTwoTestShared(rawInput, expectedOutput);
     }
 
     [Fact]
