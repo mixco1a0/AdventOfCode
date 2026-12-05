@@ -10,9 +10,9 @@ public class InputService
 {
     private static readonly string _dataDirectory = Puzzle.GetEnvironmentVariable(Puzzle.DataDirectory);
 
-    public static IStringInputProvider GetInputProvider(int year, int day)
+    public static IEnumerableStringInputProvider GetInputProvider(int year, int day)
     {
-        IStringInputProvider inputProvider;
+        IEnumerableStringInputProvider inputProvider;
         InputFileReader inputFileReader = new(_dataDirectory, year, day);
         try
         {

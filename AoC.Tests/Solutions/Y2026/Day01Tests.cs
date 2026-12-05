@@ -13,7 +13,7 @@ public class Day01Tests
 #region Part One
     private static void PartOneTestShared(string rawInput, string expectedOutput)
     {
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
+        IEnumerableStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
         Day01Solution daySolution = new();
         string actualOutput = daySolution.SolvePart1(stringInputProvider);
 
@@ -51,7 +51,7 @@ public class Day01Tests
     [Fact]
     public void PartOneInput()
     {
-        IStringInputProvider stringInputProvider = InputService.GetInputProvider(_year, _day);
+        IEnumerableStringInputProvider stringInputProvider = InputService.GetInputProvider(_year, _day);
         Day01Solution daySolution = new();
         string output = daySolution.SolvePart1(stringInputProvider);
 
@@ -65,7 +65,7 @@ public class Day01Tests
 #region Part Two
     private static void PartTwoTestShared(string rawInput, string expectedOutput)
     {
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
+        IEnumerableStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
         Day01Solution daySolution = new();
         string actualOutput = daySolution.SolvePart2(stringInputProvider);
 
@@ -103,7 +103,7 @@ public class Day01Tests
     [Fact]
     public void PartTwoInput()
     {
-        IStringInputProvider stringInputProvider = InputService.GetInputProvider(_year, _day);
+        IEnumerableStringInputProvider stringInputProvider = InputService.GetInputProvider(_year, _day);
         Day01Solution daySolution = new();
         string output = daySolution.SolvePart2(stringInputProvider);
 

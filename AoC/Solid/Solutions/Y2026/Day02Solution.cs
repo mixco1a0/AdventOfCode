@@ -16,7 +16,7 @@ public class Day02Solution : IDaySolution
     private record Target(int Index, int Count);
     private readonly Dictionary<string, Target> _colorToColorCache = [];
 
-    public string SolvePart1(IStringInputProvider stringInputProvider)
+    public string SolvePart1(IEnumerableStringInputProvider stringInputProvider)
     {
         _colorToColorCache.Clear();
         int index = 0;
@@ -48,7 +48,7 @@ public class Day02Solution : IDaySolution
         return total.ToString();
     }
 
-    public string SolvePart2(IStringInputProvider stringInputProvider)
+    public string SolvePart2(IEnumerableStringInputProvider stringInputProvider)
     {
         string working = stringInputProvider.GetInput().First();
         char curColor = 'r';

@@ -20,7 +20,7 @@ public class Day02Solution : IDaySolution
         return new(ints[0], ints[1], ints[2]);
     }
 
-    public string SolvePart1(IStringInputProvider stringInputProvider)
+    public string SolvePart1(IEnumerableStringInputProvider stringInputProvider)
     {
         Vec3InputProvider vec3InputProvider = new(stringInputProvider, _delimters, Parse);
         IEnumerable<Vec3> vec3s = vec3InputProvider.GetInput();
@@ -33,7 +33,7 @@ public class Day02Solution : IDaySolution
         return total.ToString();
     }
 
-    public string SolvePart2(IStringInputProvider stringInputProvider)
+    public string SolvePart2(IEnumerableStringInputProvider stringInputProvider)
     {
         Vec3InputProvider vec3InputProvider = new(stringInputProvider, _delimters, Parse);
         IEnumerable<Vec3> vec3s = vec3InputProvider.GetInput();

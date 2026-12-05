@@ -12,7 +12,7 @@ public class Day03Solution : IDaySolution
     public int Day => 3;
     public int Year => 2015;
 
-    private string SharedSolution(IStringInputProvider stringInputProvider, int santaCount)
+    private string SharedSolution(IEnumerableStringInputProvider stringInputProvider, int santaCount)
     {
         string firstLine = stringInputProvider.GetInput().First();
         Vec2[] santa = new Vec2[santaCount];
@@ -32,12 +32,12 @@ public class Day03Solution : IDaySolution
         return visited.Count.ToString();
     }
 
-    public string SolvePart1(IStringInputProvider stringInputProvider)
+    public string SolvePart1(IEnumerableStringInputProvider stringInputProvider)
     {
         return SharedSolution(stringInputProvider, 1);
     }
 
-    public string SolvePart2(IStringInputProvider stringInputProvider)
+    public string SolvePart2(IEnumerableStringInputProvider stringInputProvider)
     {
         return SharedSolution(stringInputProvider, 2);
     }

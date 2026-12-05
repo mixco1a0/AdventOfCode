@@ -8,7 +8,7 @@ using AoC.Solid.Utils;
 
 namespace AoC.Solid.Core.Input;
 
-public class DownloadInputProvider(int year, int day) : IStringInputProvider
+public class DownloadInputProvider(int year, int day) : IEnumerableStringInputProvider
 {
     private readonly int _year = year;
     private readonly int _day = day;

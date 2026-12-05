@@ -1,3 +1,3 @@
 namespace AoC.Solid.Core.Interfaces;
 
-public interface IInputReader : IReader<IStringInputProvider>;
+public interface IInputReader : IReader<IEnumerableStringInputProvider>;

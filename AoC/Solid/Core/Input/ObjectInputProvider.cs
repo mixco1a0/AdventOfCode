@@ -5,9 +5,9 @@ using AoC.Solid.Core.Interfaces;
 
 namespace AoC.Solid.Core.Input;
 
-public class ObjectInputProvider<T>(IStringInputProvider stringInputProvider, string delimeters, Func<string, string, T> parseFunc) : IInputProvider<T>
+public class ObjectInputProvider<T>(IEnumerableStringInputProvider stringInputProvider, string delimeters, Func<string, string, T> parseFunc) : IEnumerableInputProvider<T>
 {
-    private readonly IStringInputProvider _stringInputProvider = stringInputProvider;
+    private readonly IEnumerableStringInputProvider _stringInputProvider = stringInputProvider;
     private readonly string _delimeters = delimeters;
     private readonly Func<string, string, T> _parseFunc = parseFunc;
     private IEnumerable<T> _objects = [];

@@ -1,3 +1,3 @@
 namespace AoC.Solid.Core.Interfaces;
 
-public interface IInputWriter : IWriter<IStringInputProvider>;
+public interface IInputWriter : IWriter<IEnumerableStringInputProvider>;

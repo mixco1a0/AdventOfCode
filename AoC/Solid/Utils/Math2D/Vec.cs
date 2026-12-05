@@ -12,6 +12,7 @@ namespace AoC.Solid.Utils.Math2D;
 public record Vec2(int X, int Y) : IVec<Vec2, int>, IComparable<Vec2>, IComparable
 {
     public Vec2() : this(Zero.X, Zero.Y) { }
+    public Vec2(int[] ints) : this(ints[0], ints[1]) { }
 
     public static Vec2 Zero => new(0, 0);
     public static Vec2 One => new(1, 1);
@@ -82,5 +83,11 @@ public record Vec2(int X, int Y) : IVec<Vec2, int>, IComparable<Vec2>, IComparab
     }
 }
 
-internal class Vec2InputProvider(IStringInputProvider stringInputProvider, string delimeters, Func<string, string, Vec2> parseFunc)
-    : ObjectInputProvider<Vec2>(stringInputProvider, delimeters, parseFunc);
+internal class Vec2InputProvider(IEnumerableStringInputProvider stringInputProvider, string delimeters = ",", Func<string, string, Vec2>? parseFunc = null)
+    : ObjectInputProvider<Vec2>(stringInputProvider, delimeters, parseFunc ?? DefaultParse)
+{
+    private static Vec2 DefaultParse(string input, string delimters)
+    {
+        return new([.. Int.Split(input, delimters)]);
+    }
+}

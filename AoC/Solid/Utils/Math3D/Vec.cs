@@ -11,6 +11,7 @@ namespace AoC.Solid.Utils.Math3D;
 public record Vec3(int X, int Y, int Z) : IVec<Vec3, int>
 {
     public Vec3() : this(Zero.X, Zero.Y, Zero.Z) { }
+    public Vec3(int[] ints) : this(ints[0], ints[1], ints[2]) { }
 
     public static Vec3 Zero => new(0, 0, 0);
     public static Vec3 One => new(1, 1, 1);
@@ -60,5 +61,11 @@ public record Vec3(int X, int Y, int Z) : IVec<Vec3, int>
     }
 }
 
-internal class Vec3InputProvider(IStringInputProvider stringInputProvider, string delimeters, Func<string, string, Vec3> parseFunc)
-    : ObjectInputProvider<Vec3>(stringInputProvider, delimeters, parseFunc);
+internal class Vec3InputProvider(IEnumerableStringInputProvider stringInputProvider, string delimeters = ",", Func<string, string, Vec3>? parseFunc = null)
+    : ObjectInputProvider<Vec3>(stringInputProvider, delimeters, parseFunc ?? DefaultParse)
+{
+    private static Vec3 DefaultParse(string input, string delimters)
+    {
+        return new([.. Int.Split(input, delimters)]);
+    }
+}

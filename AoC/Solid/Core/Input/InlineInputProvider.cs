@@ -3,7 +3,7 @@ using AoC.Solid.Core.Interfaces;
 
 namespace AoC.Solid.Core.Input;
 
-public class InlineInputProvider(string inlineInput) : IStringInputProvider
+public class InlineInputProvider(string inlineInput) : IEnumerableStringInputProvider
 {
     private readonly string _inlineInput = inlineInput;
 

@@ -6,6 +6,6 @@ public interface IDaySolution
     int Day { get; }
     int Year { get; }
 
-    string SolvePart1(IStringInputProvider stringInputProvider);
-    string SolvePart2(IStringInputProvider stringInputProvider);
+    string SolvePart1(IEnumerableStringInputProvider stringInputProvider);
+    string SolvePart2(IEnumerableStringInputProvider stringInputProvider);
 }

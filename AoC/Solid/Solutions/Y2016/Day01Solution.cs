@@ -8,12 +8,12 @@ public class Day01Solution : IDaySolution
     public int Day => 1;
     public int Year => 2016;
 
-    public string SolvePart1(IStringInputProvider stringInputProvider)
+    public string SolvePart1(IEnumerableStringInputProvider stringInputProvider)
     {
         return string.Empty;
     }
 
-    public string SolvePart2(IStringInputProvider stringInputProvider)
+    public string SolvePart2(IEnumerableStringInputProvider stringInputProvider)
     {
         return string.Empty;
     }

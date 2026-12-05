@@ -13,7 +13,7 @@ internal class EntryPoint
         int year = 2026;
         int day = 2;
 
-        IStringInputProvider stringInputProvider = InputService.GetInputProvider(year, day);
+        IEnumerableStringInputProvider stringInputProvider = InputService.GetInputProvider(year, day);
         IDaySolution? daySolution = DayService.GetDaySolution(year, day);
         if (daySolution != null)
         {

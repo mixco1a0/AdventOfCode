@@ -17,7 +17,7 @@ public class Day02Tests
         const string rawInput = @"2x3x4";
         const string expectedOutput = "58";
 
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
+        IEnumerableStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
         Day02Solution daySolution = new();
         string output = daySolution.SolvePart1(stringInputProvider);
 
@@ -30,7 +30,7 @@ public class Day02Tests
         const string rawInput = @"1x1x10";
         const string expectedOutput = "43";
 
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
+        IEnumerableStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
         Day02Solution daySolution = new();
         string output = daySolution.SolvePart1(stringInputProvider);
 
@@ -40,7 +40,7 @@ public class Day02Tests
     [Fact]
     public void PartOneInput()
     {
-        IStringInputProvider stringInputProvider = InputService.GetInputProvider(_year, _day);
+        IEnumerableStringInputProvider stringInputProvider = InputService.GetInputProvider(_year, _day);
         Day02Solution daySolution = new();
         string output = daySolution.SolvePart1(stringInputProvider);
 
@@ -58,7 +58,7 @@ public class Day02Tests
         const string rawInput = @"2x3x4";
         const string expectedOutput = "34";
 
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
+        IEnumerableStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
         Day02Solution daySolution = new();
         string output = daySolution.SolvePart2(stringInputProvider);
 
@@ -71,7 +71,7 @@ public class Day02Tests
         const string rawInput = @"1x1x10";
         const string expectedOutput = "14";
 
-        IStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
+        IEnumerableStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
         Day02Solution daySolution = new();
         string output = daySolution.SolvePart2(stringInputProvider);
 
@@ -81,7 +81,7 @@ public class Day02Tests
     [Fact]
     public void PartTwoInput()
     {
-        IStringInputProvider stringInputProvider = InputService.GetInputProvider(_year, _day);
+        IEnumerableStringInputProvider stringInputProvider = InputService.GetInputProvider(_year, _day);
         Day02Solution daySolution = new();
         string output = daySolution.SolvePart2(stringInputProvider);
 

@@ -12,13 +12,13 @@ public class Day01Solution : IDaySolution
     private readonly char _open = '(';
     private readonly char _close = ')';
 
-    public string SolvePart1(IStringInputProvider stringInputProvider)
+    public string SolvePart1(IEnumerableStringInputProvider stringInputProvider)
     {
         string firstLine = stringInputProvider.GetInput().First();
         return (firstLine.Count(c => c == _open) - firstLine.Count(c => c == _close)).ToString();
     }
 
-    public string SolvePart2(IStringInputProvider stringInputProvider)
+    public string SolvePart2(IEnumerableStringInputProvider stringInputProvider)
     {
         string firstLine = stringInputProvider.GetInput().First();
         int curFloor = 0;
