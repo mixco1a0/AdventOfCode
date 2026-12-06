@@ -5,6 +5,29 @@ namespace AoC.Tests.Utils.Math2D;
 public class VecTests
 {
     [Fact]
+    public void DefaultConstructor()
+    {
+        Vec2 vec2 = new();
+        Assert.Equal(Vec2.Zero, vec2);
+    }
+
+    [Fact]
+    public void XYConstructor()
+    {
+        Vec2 vec2 = new(1, 1);
+        Assert.Equal(Vec2.One, vec2);
+    }
+
+    [Fact]
+    public void ArrayConstructor()
+    {
+        int[] ints = [2,3];
+        Vec2 vec2 = new(ints);
+        Assert.Equal(2, vec2.X);
+        Assert.Equal(3, vec2.Y);
+    }
+
+    [Fact]
     public void ManhattenAgainstZero()
     {
         int expectedManhattan = 5;
@@ -58,6 +81,17 @@ public class VecTests
     }
     
     [Fact]
+    public void Parse()
+    {
+        Vec2 expected = new(5, 7);
+        string input = "5,7";
+        string delimeters = ",";
+        Vec2 output = Vec2.Parse(input, delimeters);
+
+        Assert.Equal(expected, output);
+    }
+    
+    [Fact]
     public void Addition()
     {
         Vec2 expected = new(4, 6);
@@ -86,17 +120,6 @@ public class VecTests
         Vec2 left = new(1, 2);
         int right = -1;
         Vec2 output = left * right;
-
-        Assert.Equal(expected, output);
-    }
-    
-    [Fact]
-    public void Parse()
-    {
-        Vec2 expected = new(5, 7);
-        string input = "5,7";
-        string delimeters = ",";
-        Vec2 output = Vec2.Parse(input, delimeters);
 
         Assert.Equal(expected, output);
     }
