@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using AoC.Solid.Core.Interfaces;
-using AoC.Solid.Utils.Math;
 using AoC.Solid.Utils.Math2D;
 
 namespace AoC.Solid.Solutions.Y2026;
@@ -62,25 +61,20 @@ public class Day03Solution : IDaySolution
     {
         HashSet<Square> squares = [];
         HashSet<Vec2> trees = ParseTrees(stringInputProvider.GetInput(), out int maxRow, out int maxCol);
-        foreach (Vec2 tree in trees)
+        foreach (Vec2 q1 in trees)
         {
-            foreach (Vec2 corner in trees.Where(t => t != tree && t.X >= tree.X && t.Y >= tree.Y))
+            foreach (Vec2 q2 in trees.Where(t => t != q1 && t.X >= q1.X && t.Y >= q1.Y))
             {
-                int xLen = corner.X - tree.X;
-                int yLen = corner.Y - tree.Y;
+                int xLen = q2.X - q1.X;
+                int yLen = q2.Y - q1.Y;
 
-                Vec2 c3 = new(corner.X - yLen, corner.Y + xLen);
-                Vec2 c4 = new(tree.X - yLen, tree.Y + xLen);
+                Vec2 c3 = new(q2.X - yLen, q2.Y + xLen);
+                Vec2 c4 = new(q1.X - yLen, q1.Y + xLen);
                 if (trees.Contains(c3) && trees.Contains(c4))
                 {
-                    Vec2[] vec2s = [tree, corner, c3, c4];
+                    Vec2[] vec2s = [q1, q2, c3, c4];
                     vec2s.Sort();
-                    Square square = new(vec2s[0], vec2s[1], vec2s[2], vec2s[3]);
-                    if (!squares.Contains(square))
-                    {
-                        Console.WriteLine($"test {square.Q1} -> {square.Q2} -> {square.Q3} -> {square.Q4}");
-                        squares.Add(square);
-                    }
+                    squares.Add(new(vec2s[0], vec2s[1], vec2s[2], vec2s[3]));
                 }
             }
         }
