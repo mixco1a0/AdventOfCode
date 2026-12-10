@@ -39,7 +39,6 @@ public class Day05Solution : IDaySolution
                     return value * A;
                 case Op.Divide:
                     return value / A;
-                    //return (long)Math.Floor((double)value / A);
                 case Op.Replace:
                     return long.Parse(value.ToString().Replace(A.ToString(), B.ToString()));
                 case Op.Octal:
@@ -48,6 +47,16 @@ public class Day05Solution : IDaySolution
                     return (long)Math.Floor(value / 10.0);
             }
             return 0;
+        }
+
+        public long SafePress(long value)
+        {
+            long newValue = Press(value);
+            if (newValue > 9999)
+            {
+                return value;
+            }
+            return newValue;
         }
     }
 
@@ -107,6 +116,21 @@ public class Day05Solution : IDaySolution
         }
     }
 
+    private static void KeepPressingButtons(IEnumerable<Button> buttons, long value, ref HashSet<long> possibleValues)
+    {
+        if (possibleValues.Contains(value))
+        {
+            return;
+        }
+        possibleValues.Add(value);
+
+        foreach (Button button in buttons)
+        {
+            long newValue = button.SafePress(value);
+            KeepPressingButtons(buttons, newValue, ref possibleValues);
+        }
+    }
+
     public string SolvePart1(IEnumerableStringInputProvider stringInputProvider)
     {
         ButtonInputProvider instructionInputProvider = new(stringInputProvider);
@@ -118,6 +142,10 @@ public class Day05Solution : IDaySolution
 
     public string SolvePart2(IEnumerableStringInputProvider stringInputProvider)
     {
-        return string.Empty;
+        ButtonInputProvider instructionInputProvider = new(stringInputProvider);
+        IEnumerable<Button> instructions = instructionInputProvider.GetInput();
+        HashSet<long> possibleValues = [];
+        KeepPressingButtons(instructions, 0, ref possibleValues);
+        return possibleValues.Sum().ToString();
     }
 }

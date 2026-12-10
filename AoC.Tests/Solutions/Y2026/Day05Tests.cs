@@ -68,12 +68,11 @@ public class Day05Tests(ITestOutputHelper output) : IDisposable
     [Fact]
     public void PartTwoTest1()
     {
-        const string rawInput = @"";
-        const string expectedOutput = "";
+        const string rawInput = @"[9] [*9] [/2] [1->9] [oct] [bksp]";
+        const string expectedOutput = "35332647";
         PartTwoTestShared(rawInput, expectedOutput);
     }
 
-/*
     [Fact]
     public void PartTwoInput()
     {
@@ -86,7 +85,6 @@ public class Day05Tests(ITestOutputHelper output) : IDisposable
 
         Assert.Equal(expectedOutput, output);
     }
-*/
 #endregion
 
     public void Dispose()
