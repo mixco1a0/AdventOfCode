@@ -14,6 +14,7 @@ public class Day04Solution : IDaySolution
     public int Year => 2026;
     private static readonly char _anyColor = '?';
     private static readonly char _regexWildcard = '.';
+    private static readonly string _colors = "roygbv";
 
     private static string ConvertBarcodeToPartialRegex(string barcode)
     {
@@ -68,9 +69,6 @@ public class Day04Solution : IDaySolution
         return true;
     }
 
-    // 7067 too low
-    // 7243 too low
-    // 7334 too low
     public string SolvePart1(IEnumerableStringInputProvider stringInputProvider)
     {
         int totalInstructionLength = 0;
@@ -106,6 +104,14 @@ public class Day04Solution : IDaySolution
 
     public string SolvePart2(IEnumerableStringInputProvider stringInputProvider)
     {
+        string barcode = string.Join(string.Empty, stringInputProvider.GetInput());
+        for (int i = _colors.Length; i < barcode.Length; ++i)
+        {
+            if (DoesPartialRegexMatchBarcode(barcode, i))
+            {
+                return i.ToString();
+            }
+        }
         return string.Empty;
     }
 }

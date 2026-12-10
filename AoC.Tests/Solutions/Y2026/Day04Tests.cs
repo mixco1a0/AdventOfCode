@@ -86,12 +86,24 @@ o??v???y
     [Fact]
     public void PartTwoTest1()
     {
-        const string rawInput = @"";
-        const string expectedOutput = "";
+        const string rawInput = @"rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r";
+        const string expectedOutput = "16";
         PartTwoTestShared(rawInput, expectedOutput);
     }
 
-/*
     [Fact]
     public void PartTwoInput()
     {
@@ -104,7 +116,6 @@ o??v???y
 
         Assert.Equal(expectedOutput, output);
     }
-*/
 #endregion
 
     public void Dispose()
