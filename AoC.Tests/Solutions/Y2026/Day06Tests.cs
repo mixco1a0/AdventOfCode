@@ -57,29 +57,6 @@ public class Day06Tests(ITestOutputHelper output) : IDisposable
 #endregion
 
 #region Part Two
-    private void PartTwoTestShared(string rawInput, string expectedOutput)
-    {
-        Console.SetOut(_stringWriter);
-
-        IEnumerableStringInputProvider stringInputProvider = new InlineInputProvider(rawInput);
-        Day06Solution daySolution = new();
-        string actualOutput = daySolution.SolvePart2(stringInputProvider);
-
-        string capturedText = _stringWriter.ToString();
-        output.WriteLine(capturedText);
-
-        Assert.Equal(expectedOutput, actualOutput);
-    }
-
-    [Fact]
-    public void PartTwoTest1()
-    {
-        const string rawInput = @"";
-        const string expectedOutput = "";
-        PartTwoTestShared(rawInput, expectedOutput);
-    }
-
-/*
     [Fact]
     public void PartTwoInput()
     {
@@ -92,7 +69,6 @@ public class Day06Tests(ITestOutputHelper output) : IDisposable
 
         Assert.Equal(expectedOutput, output);
     }
-*/
 #endregion
 
     public void Dispose()

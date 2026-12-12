@@ -14,9 +14,11 @@ public class Day06Solution : IDaySolution
     public int Day => 6;
     public int Year => 2026;
 
-    private record Light(int Id, int[] Connections);
+    private readonly Vec2 _1 = new(47, 30);
+    private readonly Vec2 _2 = new(29, 59);
+    private readonly Vec2 _3 = new(56, 35);
 
-    private record DirectionalLight(int Id, int North, int East, int South, int West);
+    private record Light(int Id, int[] Connections);
 
     private class Day06InputProvider(IEnumerableStringInputProvider stringInputProvider, string delimeters = ",-")
         : EnumerableObjectInputProvider<Light>(stringInputProvider)
@@ -61,7 +63,6 @@ public class Day06Solution : IDaySolution
         int start = connections.Where(l => l.Value.Count == 2).Select(l => l.Key).First();
         int east = connections[start].First();
         int south = connections[start].Last();
-        connections.Remove(start);
 
         grid[0, 0] = start;
         grid[0, 1] = east;
@@ -127,6 +128,103 @@ public class Day06Solution : IDaySolution
         }
     }
 
+    private bool GridMatches(Vec2 pos1, Vec2 pos2, Vec2 pos3)
+    {
+        Vec2 _1_to_2 = _1 - _2;
+        Vec2 _1_to_3 = _1 - _3;
+        Vec2 _2_to_3 = _2 - _3;
+
+        Vec2 p1_to_p2 = pos1 - pos2;
+        Vec2 p1_to_p3 = pos1 - pos3;
+        Vec2 p2_to_p3 = pos2 - pos3;
+
+        return _1_to_2.Equals(p1_to_p2) && _1_to_3.Equals(p1_to_p3) && _2_to_3.Equals(p2_to_p3);
+    }
+
+    private bool RotateCoords(int max, ref Vec2 pos1, ref Vec2 pos2, ref Vec2 pos3, ref Vec2 target)
+    {
+        // rotate cw
+        // [x, y] -> [MAX - 1 - y, x]
+        pos1 = new(max - 1 - pos1.Y, pos1.X);
+        pos2 = new(max - 1 - pos2.Y, pos2.X);
+        pos3 = new(max - 1 - pos3.Y, pos3.X);
+        target = new(max - 1 - target.Y, target.X);
+        return GridMatches(pos1, pos2, pos3);
+    }
+
+    private bool RotateAllCoords(int max, ref Vec2 pos1, ref Vec2 pos2, ref Vec2 pos3, ref Vec2 target)
+    {
+        for (int i = 0; i < 4; ++i)
+        {
+            if (RotateCoords(max, ref pos1, ref pos2, ref pos3, ref target))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static void FlipCoords(int max, bool horizontal, ref Vec2 pos1, ref Vec2 pos2, ref Vec2 pos3, ref Vec2 target)
+    {
+        if (horizontal)
+        {
+            pos1 = new(pos1.X, max - 1 - pos1.Y);
+            pos2 = new(pos2.X, max - 1 - pos2.Y);
+            pos3 = new(pos3.X, max - 1 - pos3.Y);
+            target = new(target.X, max - 1 - target.Y);
+        }
+        else
+        {
+            pos1 = new(max - 1 - pos1.X, pos1.Y);
+            pos2 = new(max - 1 - pos2.X, pos2.Y);
+            pos3 = new(max - 1 - pos3.X, pos3.Y);
+            target = new(max - 1 - target.X, target.Y);
+        }
+    }
+
+    private Vec2 FindTarget(ref Grid2<int> grid)
+    {
+        // get initial positions
+        Vec2 pos1 = new(), pos2 = new(), pos3 = new(), target = new();
+        foreach (Vec2 vec2 in grid)
+        {
+            if (grid[vec2] == 1)
+            {
+                pos1 = vec2;
+            }
+            else if (grid[vec2] == 2)
+            {
+                pos2 = vec2;
+            }
+            else if (grid[vec2] == 3)
+            {
+                pos3 = vec2;
+            }
+            else if (grid[vec2] == 2026)
+            {
+                target = vec2;
+            }
+        }
+
+        if (!RotateAllCoords(grid.MaxCol, ref pos1, ref pos2, ref pos3, ref target))
+        {
+            FlipCoords(grid.MaxCol, false, ref pos1, ref pos2, ref pos3, ref target);
+            if (!RotateAllCoords(grid.MaxCol, ref pos1, ref pos2, ref pos3, ref target))
+            {
+                FlipCoords(grid.MaxCol, true, ref pos1, ref pos2, ref pos3, ref target);
+                if (!RotateAllCoords(grid.MaxCol, ref pos1, ref pos2, ref pos3, ref target))
+                {
+                    FlipCoords(grid.MaxCol, false, ref pos1, ref pos2, ref pos3, ref target);
+                    RotateAllCoords(grid.MaxCol, ref pos1, ref pos2, ref pos3, ref target);
+                }
+            }
+        }
+
+        Vec2 finalDiff = _1 - pos1;
+        return target + finalDiff;
+    }
+
     public string SolvePart1(IEnumerableStringInputProvider stringInputProvider)
     {
         Day06InputProvider lightInputProvider = new(stringInputProvider);
@@ -138,6 +236,11 @@ public class Day06Solution : IDaySolution
 
     public string SolvePart2(IEnumerableStringInputProvider stringInputProvider)
     {
-        return string.Empty;
+        Day06InputProvider lightInputProvider = new(stringInputProvider);
+        IEnumerable<Light> lights = lightInputProvider.GetInput();
+        GetLightConnections(lights, out Dictionary<int, HashSet<int>> connections);
+        BuildGrid(connections, out Grid2<int> grid);
+        Vec2 target = FindTarget(ref grid);
+        return $"{target.X},{target.Y}";
     }
 }
