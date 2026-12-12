@@ -12,7 +12,7 @@ public class Day02Solution : IDaySolution
     public int Day => 2;
     public int Year => 2015;
     
-    public class CustomInputProvider(IEnumerableStringInputProvider stringInputProvider)
+    public class Day02InputProvider(IEnumerableStringInputProvider stringInputProvider)
         : EnumerableVec3InputProvider(stringInputProvider, "x")
     {
         protected override Vec3 Parse(string input)
@@ -25,7 +25,7 @@ public class Day02Solution : IDaySolution
 
     public string SolvePart1(IEnumerableStringInputProvider stringInputProvider)
     {
-        CustomInputProvider vec3InputProvider = new(stringInputProvider);
+        Day02InputProvider vec3InputProvider = new(stringInputProvider);
         IEnumerable<Vec3> vec3s = vec3InputProvider.GetInput();
 
         int total = 0;
@@ -38,7 +38,7 @@ public class Day02Solution : IDaySolution
 
     public string SolvePart2(IEnumerableStringInputProvider stringInputProvider)
     {
-        CustomInputProvider vec3InputProvider = new(stringInputProvider);
+        Day02InputProvider vec3InputProvider = new(stringInputProvider);
         IEnumerable<Vec3> vec3s = vec3InputProvider.GetInput();
 
         int total = 0;
