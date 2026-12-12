@@ -3,8 +3,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using AoC.Solid.Core.Input;
-using AoC.Solid.Core.Interfaces;
 using AoC.Solid.Utils.Math;
 
 namespace AoC.Solid.Utils.Math2D;
@@ -116,26 +114,5 @@ public class Grid2<T> : IEnumerable
                 yield return new(_c, _r);
             }
         }
-    }
-}
-
-public class CharGrid2InputProvider(IEnumerableStringInputProvider stringInputProvider, Func<IEnumerable<string>, Grid2<char>>? parseFunc = null)
-    : Grid2InputProvider<char>(stringInputProvider, parseFunc ?? DefaultParse)
-{
-    private static Grid2<char> DefaultParse(IEnumerable<string> grid)
-    {
-        int maxCols = grid.First().Length;
-        int maxRows = grid.Count();
-        Grid2<char> grid2 = new(maxCols, maxRows);
-        int curRow = 0;
-        foreach (string g in grid)
-        {
-            for (int curCol = 0; curCol < maxCols; ++curCol)
-            {
-                grid2[curCol, curRow] = g[curCol];
-            }
-            ++curRow;
-        }
-        return grid2;
     }
 }

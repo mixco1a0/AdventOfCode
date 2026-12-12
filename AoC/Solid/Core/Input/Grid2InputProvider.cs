@@ -1,19 +1,27 @@
-using System;
 using System.Collections.Generic;
+using System.Linq;
 using AoC.Solid.Core.Interfaces;
 using AoC.Solid.Utils.Math2D;
 
 namespace AoC.Solid.Core.Input;
 
-public class Grid2InputProvider<T>(IEnumerableStringInputProvider stringInputProvider, Func<IEnumerable<string>, Grid2<T>> parseFunc) : IInputProvider<Grid2<T>>
+public class CharGrid2InputProvider(IEnumerableStringInputProvider stringInputProvider)
+    : ObjectInputProvider<Grid2<char>>(stringInputProvider)
 {
-    private readonly IEnumerableStringInputProvider _stringInputProvider = stringInputProvider;
-    private readonly Func<IEnumerable<string>, Grid2<T>> _parseFunc = parseFunc;
-    private Grid2<T>? _grid = default;
-
-    public Grid2<T> GetInput()
+    protected override Grid2<char> Parse(IEnumerable<string> grid)
     {
-        _grid ??= _parseFunc(_stringInputProvider.GetInput());
-        return _grid;
+        int maxCols = grid.First().Length;
+        int maxRows = grid.Count();
+        Grid2<char> grid2 = new(maxCols, maxRows);
+        int curRow = 0;
+        foreach (string g in grid)
+        {
+            for (int curCol = 0; curCol < maxCols; ++curCol)
+            {
+                grid2[curCol, curRow] = g[curCol];
+            }
+            ++curRow;
+        }
+        return grid2;
     }
 }

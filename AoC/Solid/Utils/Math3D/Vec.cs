@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using AoC.Solid.Core.Input;
-using AoC.Solid.Core.Interfaces;
 using AoC.Solid.Utils.Interfaces;
 using AoC.Solid.Utils.Math;
 
@@ -58,14 +56,5 @@ public record Vec3(int X, int Y, int Z) : IVec<Vec3, int>
             return new();
         }
         return new(Int.Mod(left.X, right), Int.Mod(left.Y, right), Int.Mod(left.Z, right));
-    }
-}
-
-internal class Vec3InputProvider(IEnumerableStringInputProvider stringInputProvider, string delimeters = ",", Func<string, string, Vec3>? parseFunc = null)
-    : ObjectInputProvider<Vec3>(stringInputProvider, delimeters, parseFunc ?? DefaultParse)
-{
-    private static Vec3 DefaultParse(string input, string delimters)
-    {
-        return new([.. Int.Split(input, delimters)]);
     }
 }

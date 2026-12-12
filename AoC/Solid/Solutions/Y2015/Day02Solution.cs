@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using AoC.Solid.Core.Input;
 using AoC.Solid.Core.Interfaces;
 using AoC.Solid.Utils.Math;
 using AoC.Solid.Utils.Math3D;
@@ -10,19 +11,21 @@ public class Day02Solution : IDaySolution
     public int Version => 1;
     public int Day => 2;
     public int Year => 2015;
-
-    private readonly string _delimters = "x";
-
-    private Vec3 Parse(string input, string delimters)
+    
+    public class CustomInputProvider(IEnumerableStringInputProvider stringInputProvider)
+        : EnumerableVec3InputProvider(stringInputProvider, "x")
     {
-        List<int> ints = [.. Int.Split(input, delimters)];
-        ints.Sort();
-        return new(ints[0], ints[1], ints[2]);
+        protected override Vec3 Parse(string input)
+        {
+            List<int> ints = [.. Int.Split(input, _delimeters)];
+            ints.Sort();
+            return new(ints[0], ints[1], ints[2]);
+        }
     }
 
     public string SolvePart1(IEnumerableStringInputProvider stringInputProvider)
     {
-        Vec3InputProvider vec3InputProvider = new(stringInputProvider, _delimters, Parse);
+        CustomInputProvider vec3InputProvider = new(stringInputProvider);
         IEnumerable<Vec3> vec3s = vec3InputProvider.GetInput();
 
         int total = 0;
@@ -35,7 +38,7 @@ public class Day02Solution : IDaySolution
 
     public string SolvePart2(IEnumerableStringInputProvider stringInputProvider)
     {
-        Vec3InputProvider vec3InputProvider = new(stringInputProvider, _delimters, Parse);
+        CustomInputProvider vec3InputProvider = new(stringInputProvider);
         IEnumerable<Vec3> vec3s = vec3InputProvider.GetInput();
 
         int total = 0;

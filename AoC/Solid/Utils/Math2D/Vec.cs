@@ -2,8 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using AoC.Solid.Core.Input;
-using AoC.Solid.Core.Interfaces;
 using AoC.Solid.Utils.Interfaces;
 using AoC.Solid.Utils.Math;
 
@@ -80,14 +78,5 @@ public record Vec2(int X, int Y) : IVec<Vec2, int>, IComparable<Vec2>, IComparab
         int xCompare = X.CompareTo(other.X);
         int yCompare = Y.CompareTo(other.Y);
         return xCompare != 0 ? xCompare : yCompare;
-    }
-}
-
-internal class Vec2InputProvider(IEnumerableStringInputProvider stringInputProvider, string delimeters = ",", Func<string, string, Vec2>? parseFunc = null)
-    : ObjectInputProvider<Vec2>(stringInputProvider, delimeters, parseFunc ?? DefaultParse)
-{
-    private static Vec2 DefaultParse(string input, string delimters)
-    {
-        return new([.. Int.Split(input, delimters)]);
     }
 }
