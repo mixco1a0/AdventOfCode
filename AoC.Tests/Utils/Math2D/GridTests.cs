@@ -96,45 +96,6 @@ public class GridTests
     }
 
     [Fact]
-    public void GridVec2Enumerator()
-    {
-        Grid2<int> grid = new(_rawGrid3x2);
-        IEnumerator<Vec2> enumerator = grid.GetEnumerator();
-        
-        Assert.True(enumerator.MoveNext());
-        Assert.Equal(0, enumerator.Current.X);
-        Assert.Equal(0, enumerator.Current.Y);
-        Assert.Equal(1, grid[enumerator.Current]);
-
-        Assert.True(enumerator.MoveNext());
-        Assert.Equal(1, enumerator.Current.X);
-        Assert.Equal(0, enumerator.Current.Y);
-        Assert.Equal(2, grid[enumerator.Current]);
-
-        Assert.True(enumerator.MoveNext());
-        Assert.Equal(2, enumerator.Current.X);
-        Assert.Equal(0, enumerator.Current.Y);
-        Assert.Equal(3, grid[enumerator.Current]);
-
-        Assert.True(enumerator.MoveNext());
-        Assert.Equal(0, enumerator.Current.X);
-        Assert.Equal(1, enumerator.Current.Y);
-        Assert.Equal(4, grid[enumerator.Current]);
-
-        Assert.True(enumerator.MoveNext());
-        Assert.Equal(1, enumerator.Current.X);
-        Assert.Equal(1, enumerator.Current.Y);
-        Assert.Equal(5, grid[enumerator.Current]);
-
-        Assert.True(enumerator.MoveNext());
-        Assert.Equal(2, enumerator.Current.X);
-        Assert.Equal(1, enumerator.Current.Y);
-        Assert.Equal(6, grid[enumerator.Current]);
-        
-        Assert.False(enumerator.MoveNext());
-    }
-
-    [Fact]
     public void GridChar()
     {
         string stringGrid = @"123
@@ -265,5 +226,44 @@ public class GridTests
         Assert.Equal('1', grid[0, 2]);
         Assert.Equal('2', grid[1, 2]);
         Assert.Equal('3', grid[2, 2]);
+    }
+
+    [Fact]
+    public void GridVec2Enumerator()
+    {
+        Grid2<int> grid = new(_rawGrid3x2);
+        IEnumerator<Vec2> enumerator = grid.GetEnumerator();
+        
+        Assert.True(enumerator.MoveNext());
+        Assert.Equal(0, enumerator.Current.X);
+        Assert.Equal(0, enumerator.Current.Y);
+        Assert.Equal(1, grid[enumerator.Current]);
+
+        Assert.True(enumerator.MoveNext());
+        Assert.Equal(1, enumerator.Current.X);
+        Assert.Equal(0, enumerator.Current.Y);
+        Assert.Equal(2, grid[enumerator.Current]);
+
+        Assert.True(enumerator.MoveNext());
+        Assert.Equal(2, enumerator.Current.X);
+        Assert.Equal(0, enumerator.Current.Y);
+        Assert.Equal(3, grid[enumerator.Current]);
+
+        Assert.True(enumerator.MoveNext());
+        Assert.Equal(0, enumerator.Current.X);
+        Assert.Equal(1, enumerator.Current.Y);
+        Assert.Equal(4, grid[enumerator.Current]);
+
+        Assert.True(enumerator.MoveNext());
+        Assert.Equal(1, enumerator.Current.X);
+        Assert.Equal(1, enumerator.Current.Y);
+        Assert.Equal(5, grid[enumerator.Current]);
+
+        Assert.True(enumerator.MoveNext());
+        Assert.Equal(2, enumerator.Current.X);
+        Assert.Equal(1, enumerator.Current.Y);
+        Assert.Equal(6, grid[enumerator.Current]);
+        
+        Assert.False(enumerator.MoveNext());
     }
 }
