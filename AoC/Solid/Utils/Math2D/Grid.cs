@@ -68,6 +68,11 @@ public class Grid2<T> : IEnumerable
         m_array = new T[1, 1];
     }
 
+    public Grid2(int maxSize)
+    {
+        m_array = new T[maxSize, maxSize];
+    }
+
     public Grid2(int maxCols, int maxRows)
     {
         m_array = new T[maxRows, maxCols];
