@@ -59,40 +59,40 @@ public static class Map
 
 public class Grid2<T> : IEnumerable
 {
-    protected T[,] m_array;
-    public int MaxCol => m_array.GetLength(1);
-    public int MaxRow => m_array.GetLength(0);
+    protected T[,] _array;
+    public int MaxCol => _array.GetLength(1);
+    public int MaxRow => _array.GetLength(0);
 
     public Grid2()
     {
-        m_array = new T[1, 1];
+        _array = new T[1, 1];
     }
 
     public Grid2(int maxSize)
     {
-        m_array = new T[maxSize, maxSize];
+        _array = new T[maxSize, maxSize];
     }
 
     public Grid2(int maxCols, int maxRows)
     {
-        m_array = new T[maxRows, maxCols];
+        _array = new T[maxRows, maxCols];
     }
 
     public Grid2(T[,] array)
     {
-        m_array = array;
+        _array = array;
     }
 
     public T this[int col, int row]
     {
-        get => m_array[row, col];
-        set => m_array[row, col] = value;
+        get => _array[row, col];
+        set => _array[row, col] = value;
     }
 
     public T this[Vec2 vec2]
     {
-        get => m_array[vec2.Y, vec2.X];
-        set => m_array[vec2.Y, vec2.X] = value;
+        get => _array[vec2.Y, vec2.X];
+        set => _array[vec2.Y, vec2.X] = value;
     }
 
     public bool Contains(int col, int row)
@@ -103,6 +103,58 @@ public class Grid2<T> : IEnumerable
     public bool Contains(Vec2 vec2)
     {
         return Contains(vec2.X, vec2.Y);
+    }
+
+    public void RotateClockwise()
+    {
+        T[,] rotated = new T[MaxCol, MaxRow];
+        
+        for (int _r = 0; _r < MaxRow; ++_r)
+        {
+            for (int _c = 0; _c < MaxCol; ++_c)
+            {
+                rotated[_c, _r] = _array[MaxRow - 1 - _r, _c];
+            }
+        }
+
+        _array = rotated;
+    }
+
+    public void RotateCounterClockwise()
+    {
+        T[,] rotated = new T[MaxCol, MaxRow];
+        
+        for (int _r = 0; _r < MaxRow; ++_r)
+        {
+            for (int _c = 0; _c < MaxCol; ++_c)
+            {
+                rotated[_c, _r] = _array[_r, MaxCol - 1 -_c];
+            }
+        }
+
+        _array = rotated;
+    }
+
+    public void FlipHorizontal()
+    {
+        for (int _r = 0; _r < MaxRow; ++_r)
+        {
+            for (int _c = 0; _c < MaxCol / 2; ++_c)
+            {
+                (_array[_r, _c], _array[_r, MaxCol - 1 - _c]) = (_array[_r, MaxCol - 1 - _c], _array[_r, _c]);
+            }
+        }
+    }
+
+    public void FlipVertical()
+    {
+        for (int _c = 0; _c < MaxCol; ++_c)
+        {
+            for (int _r = 0; _r < MaxRow / 2; ++_r)
+            {
+                (_array[_r, _c], _array[MaxRow - 1 - _r, _c]) = (_array[MaxRow - 1 - _r, _c], _array[_r, _c]);
+            }
+        }
     }
 
     IEnumerator IEnumerable.GetEnumerator()

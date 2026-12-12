@@ -150,4 +150,120 @@ public class GridTests
         Assert.Equal('5', grid[1, 1]);
         Assert.Equal('6', grid[2, 1]);
     }
+
+    [Fact]
+    public void GridRotateClockwiseSquare()
+    {
+        string stringGrid = @"123
+456
+789";
+        InlineInputProvider inlineInputProvider = new(stringGrid);
+        CharGrid2InputProvider charGrid2InputProvider = new(inlineInputProvider);
+        Grid2<char> grid = charGrid2InputProvider.GetInput();
+        grid.RotateClockwise();
+        
+        Assert.Equal('7', grid[0, 0]);
+        Assert.Equal('4', grid[1, 0]);
+        Assert.Equal('1', grid[2, 0]);
+        Assert.Equal('8', grid[0, 1]);
+        Assert.Equal('5', grid[1, 1]);
+        Assert.Equal('2', grid[2, 1]);
+        Assert.Equal('9', grid[0, 2]);
+        Assert.Equal('6', grid[1, 2]);
+        Assert.Equal('3', grid[2, 2]);
+    }
+
+    [Fact]
+    public void GridRotateClockwiseRectangle()
+    {
+        Grid2<int> grid = new(_rawGrid3x2);
+        grid.RotateClockwise();
+        
+        Assert.Equal(4, grid[0, 0]);
+        Assert.Equal(1, grid[1, 0]);
+        Assert.Equal(5, grid[0, 1]);
+        Assert.Equal(2, grid[1, 1]);
+        Assert.Equal(6, grid[0, 2]);
+        Assert.Equal(3, grid[1, 2]);
+    }
+
+    [Fact]
+    public void GridRotateCounterClockwiseSquare()
+    {
+        string stringGrid = @"123
+456
+789";
+        InlineInputProvider inlineInputProvider = new(stringGrid);
+        CharGrid2InputProvider charGrid2InputProvider = new(inlineInputProvider);
+        Grid2<char> grid = charGrid2InputProvider.GetInput();
+        grid.RotateCounterClockwise();
+        
+        Assert.Equal('3', grid[0, 0]);
+        Assert.Equal('6', grid[1, 0]);
+        Assert.Equal('9', grid[2, 0]);
+        Assert.Equal('2', grid[0, 1]);
+        Assert.Equal('5', grid[1, 1]);
+        Assert.Equal('8', grid[2, 1]);
+        Assert.Equal('1', grid[0, 2]);
+        Assert.Equal('4', grid[1, 2]);
+        Assert.Equal('7', grid[2, 2]);
+    }
+
+    [Fact]
+    public void GridRotateCounterClockwiseRectangle()
+    {
+        Grid2<int> grid = new(_rawGrid3x2);
+        grid.RotateCounterClockwise();
+        
+        Assert.Equal(3, grid[0, 0]);
+        Assert.Equal(6, grid[1, 0]);
+        Assert.Equal(2, grid[0, 1]);
+        Assert.Equal(5, grid[1, 1]);
+        Assert.Equal(1, grid[0, 2]);
+        Assert.Equal(4, grid[1, 2]);
+    }
+
+    [Fact]
+    public void GridFlipHorizontal()
+    {
+        string stringGrid = @"123
+456
+789";
+        InlineInputProvider inlineInputProvider = new(stringGrid);
+        CharGrid2InputProvider charGrid2InputProvider = new(inlineInputProvider);
+        Grid2<char> grid = charGrid2InputProvider.GetInput();
+        grid.FlipHorizontal();
+        
+        Assert.Equal('3', grid[0, 0]);
+        Assert.Equal('2', grid[1, 0]);
+        Assert.Equal('1', grid[2, 0]);
+        Assert.Equal('6', grid[0, 1]);
+        Assert.Equal('5', grid[1, 1]);
+        Assert.Equal('4', grid[2, 1]);
+        Assert.Equal('9', grid[0, 2]);
+        Assert.Equal('8', grid[1, 2]);
+        Assert.Equal('7', grid[2, 2]);
+    }
+
+    [Fact]
+    public void GridFlipVertical()
+    {
+        string stringGrid = @"123
+456
+789";
+        InlineInputProvider inlineInputProvider = new(stringGrid);
+        CharGrid2InputProvider charGrid2InputProvider = new(inlineInputProvider);
+        Grid2<char> grid = charGrid2InputProvider.GetInput();
+        grid.FlipVertical();
+        
+        Assert.Equal('7', grid[0, 0]);
+        Assert.Equal('8', grid[1, 0]);
+        Assert.Equal('9', grid[2, 0]);
+        Assert.Equal('4', grid[0, 1]);
+        Assert.Equal('5', grid[1, 1]);
+        Assert.Equal('6', grid[2, 1]);
+        Assert.Equal('1', grid[0, 2]);
+        Assert.Equal('2', grid[1, 2]);
+        Assert.Equal('3', grid[2, 2]);
+    }
 }
