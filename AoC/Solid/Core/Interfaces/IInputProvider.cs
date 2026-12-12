@@ -1,8 +1,6 @@
-using System.Collections.Generic;
-
 namespace AoC.Solid.Core.Interfaces;
 
 public interface IInputProvider<T>
 {
-    T GetInput();
+    public T GetInput();
 }

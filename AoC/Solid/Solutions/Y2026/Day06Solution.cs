@@ -20,10 +20,10 @@ public class Day06Solution : IDaySolution
 
     private record Light(int Id, int[] Connections);
 
-    private class Day06InputProvider(IEnumerableStringInputProvider stringInputProvider, string delimeters = ",-")
+    private class Day06InputProvider(IEnumerableStringInputProvider stringInputProvider)
         : EnumerableObjectInputProvider<Light>(stringInputProvider)
     {
-        protected readonly string _delimeters = delimeters;
+        protected readonly string _delimeters = ",-";
 
         protected override Light Parse(string input)
         {

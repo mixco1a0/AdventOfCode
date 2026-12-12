@@ -4,5 +4,5 @@ namespace AoC.Solid.Core.Interfaces;
 
 public interface IEnumerableInputProvider<T> : IInputProvider<IEnumerable<T>>
 {
-    new IEnumerable<T> GetInput();
+    public new IEnumerable<T> GetInput();
 }

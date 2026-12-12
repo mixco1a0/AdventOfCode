@@ -14,7 +14,7 @@ public abstract class EnumerableObjectInputProvider<T>(IEnumerableStringInputPro
     {
         if (!_objects.Any())
         {
-            _objects = _stringInputProvider.GetInput().Select(s => Parse(s));
+            _objects = _stringInputProvider.GetInput().Select(Parse);
         }
         return _objects;
     }
