@@ -10,8 +10,8 @@
             "request": "launch",
             "preLaunchTask": "build",
             // If you have changed target frameworks, make sure to update the program path.
-            "program": "${workspaceFolder}/bin/Debug/net10.0/AoC.dll",
-            "args": ["-configfile", "${workspaceFolder}\\Data\\debugger_config.json"],
+            "program": "${workspaceFolder}/.build/bin/Debug/net10.0/AoC.dll",
+            "args": [],
             "cwd": "${workspaceFolder}",
             // For more information about the 'console' field, see https://aka.ms/VSCode-CS-LaunchJson-Console
             "console": "internalConsole",
