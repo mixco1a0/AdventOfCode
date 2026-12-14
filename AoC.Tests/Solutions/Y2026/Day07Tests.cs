@@ -75,7 +75,11 @@ D is between E and B";
     [Fact]
     public void PartTwoTest1()
     {
-        const string rawInput = @"";
+        const string rawInput = @"A is at 0,0
+D is at 2,0
+A is between B and C
+D is between B and X
+C is between D and X";
         const string expectedOutput = "";
         PartTwoTestShared(rawInput, expectedOutput);
     }
