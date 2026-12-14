@@ -80,11 +80,10 @@ D is at 2,0
 A is between B and C
 D is between B and X
 C is between D and X";
-        const string expectedOutput = "";
+        const string expectedOutput = "10,0";
         PartTwoTestShared(rawInput, expectedOutput);
     }
 
-/*
     [Fact]
     public void PartTwoInput()
     {
@@ -97,7 +96,6 @@ C is between D and X";
 
         Assert.Equal(expectedOutput, output);
     }
-*/
 #endregion
 
     public void Dispose()
