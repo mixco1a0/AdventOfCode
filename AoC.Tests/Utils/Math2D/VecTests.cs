@@ -1,4 +1,4 @@
-using AoC.Solid.Utils.Math2D;
+using AoC.Utils.Math2D;
 
 namespace AoC.Tests.Utils.Math2D;
 

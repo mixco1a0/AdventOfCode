@@ -1,4 +1,4 @@
-using AoC.Solid.Utils.Math;
+using AoC.Utils.Math;
 
 namespace AoC.Tests.Utils.Math;
 

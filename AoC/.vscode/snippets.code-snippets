@@ -4,9 +4,9 @@
 		"prefix": "aocsolidtemplate",
 		"description": "Create a new implementation of IDaySolution",
 		"body": [
-			"using AoC.Solid.Core.Interfaces;",
+			"using AoC.Core.Interfaces;",
 			"",
-			"namespace AoC.Solid.Solutions.${TM_DIRECTORY/^.+[\\\\\\/](.*)$/$1/};",
+			"namespace AoC.Solutions.${TM_DIRECTORY/^.+[\\\\\\/](.*)$/$1/};",
 			"",
 			"public class $TM_FILENAME_BASE : IDaySolution",
 			"{",

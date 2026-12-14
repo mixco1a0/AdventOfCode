@@ -1,7 +1,7 @@
-using AoC.Solid.Core.Input;
-using AoC.Solid.Core.Interfaces;
-using AoC.Solid.Services;
-using AoC.Solid.Solutions.Y2026;
+using AoC.Core.Input;
+using AoC.Core.Interfaces;
+using AoC.Services;
+using AoC.Solutions.Y2026;
 using Xunit.Abstractions;
 
 namespace AoC.Tests.Solutions.Y2026;

@@ -1,5 +1,5 @@
-using AoC.Solid.Utils.Algorithms;
-using AoC.Solid.Utils.Math;
+using AoC.Utils.Algorithms;
+using AoC.Utils.Math;
 
 namespace AoC.Tests.Utils.Math;
 

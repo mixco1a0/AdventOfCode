@@ -1,0 +1,16 @@
+using System.Collections.Generic;
+
+namespace AoC.Utils;
+
+public static class Input
+{
+    public static IEnumerable<string> ConvertFromInput(string input)
+    {
+        return String.SplitAndTrim(input, '\n', '\r');
+    }
+
+    public static string ConvertToInput(IEnumerable<string> inputs)
+    {
+        return string.Join('\n', inputs).Trim();
+    }
+}
