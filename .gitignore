@@ -481,8 +481,8 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# Temporary until all files are removed from local workspace
-*/Data
+# Remove Original AoC Implementation
+AoC.Backup
 
 # Remove all data files
 AoC.Data
