@@ -31,12 +31,13 @@ public class Day08Tests(ITestOutputHelper output) : IDisposable
     [Fact]
     public void PartOneTest1()
     {
-        const string rawInput = @"";
-        const string expectedOutput = "";
+        const string rawInput = @"Seed: abcde
+Password start: 60
+Password length: 8";
+        const string expectedOutput = "dceacbed";
         PartOneTestShared(rawInput, expectedOutput);
     }
 
-/*
     [Fact]
     public void PartOneInput()
     {
@@ -49,7 +50,6 @@ public class Day08Tests(ITestOutputHelper output) : IDisposable
 
         Assert.Equal(expectedOutput, output);
     }
-*/
 #endregion
 
 #region Part Two
