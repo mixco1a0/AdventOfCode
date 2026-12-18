@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using AoC.Core.Interfaces;
 
@@ -39,8 +40,26 @@ public class Day08Solution : IDaySolution
         return pass.Substring(pd.Start - 1, pd.Length);
     }
 
+    private static char FindLetter(string seed, long index)
+    {
+        long n = (long)(1 + Math.Sqrt(8 * (index - seed.Length) + 1)) / 2;
+        long k = index - seed.Length - n * (n - 1) / 2;
+        long j = 2 * n - 2 - k;
+        if (j >= seed.Length)
+        {
+            return FindLetter(seed, j);
+        }
+        return seed[(int)j];
+    }
+
     public string SolvePart2(IEnumerableStringInputProvider stringInputProvider)
     {
-        return string.Empty;
+        PasswordDetails pd = new Day08InputProvider(stringInputProvider).GetInput();
+        string pass = string.Empty;
+        for (int i = 0; i < pd.Length; ++i)
+        {
+            pass += FindLetter(pd.Seed, pd.Start - 1 + 100000000000000 + i);
+        }
+        return pass;
     }
 }

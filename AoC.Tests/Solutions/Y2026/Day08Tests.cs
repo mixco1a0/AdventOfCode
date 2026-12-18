@@ -70,12 +70,13 @@ Password length: 8";
     [Fact]
     public void PartTwoTest1()
     {
-        const string rawInput = @"";
-        const string expectedOutput = "";
+        const string rawInput = @"Seed: abcde
+Password start: 60
+Password length: 8";
+        const string expectedOutput = "edebcaac";
         PartTwoTestShared(rawInput, expectedOutput);
     }
 
-/*
     [Fact]
     public void PartTwoInput()
     {
@@ -88,7 +89,6 @@ Password length: 8";
 
         Assert.Equal(expectedOutput, output);
     }
-*/
 #endregion
 
     public void Dispose()
