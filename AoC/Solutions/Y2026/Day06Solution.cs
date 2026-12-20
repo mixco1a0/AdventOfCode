@@ -187,7 +187,7 @@ public class Day06Solution : IDaySolution
     {
         // get initial positions
         Vec2 pos1 = new(), pos2 = new(), pos3 = new(), target = new();
-        foreach (Vec2 vec2 in grid)
+        foreach (Vec2 vec2 in grid.Select(n => n.Vec2))
         {
             if (grid[vec2] == 1)
             {

@@ -57,7 +57,9 @@ public static class Map
     public static readonly Dictionary<Dir, Dir> RotateCCW90 = _cache.ToDictionary(p => p.Key, p => (Dir)Int.Mod((int)p.Key - 2, (int)Dir.Max));
 }
 
-public class Grid2<T> : IEnumerable
+public record Grid2Node<T>(T Value, Vec2 Vec2);
+
+public class Grid2<T> : IEnumerable<Grid2Node<T>>
 {
     protected T[,] _array;
     public int MaxCol => _array.GetLength(1);
@@ -108,7 +110,7 @@ public class Grid2<T> : IEnumerable
     public void RotateClockwise()
     {
         T[,] rotated = new T[MaxCol, MaxRow];
-        
+
         for (int _r = 0; _r < MaxRow; ++_r)
         {
             for (int _c = 0; _c < MaxCol; ++_c)
@@ -123,12 +125,12 @@ public class Grid2<T> : IEnumerable
     public void RotateCounterClockwise()
     {
         T[,] rotated = new T[MaxCol, MaxRow];
-        
+
         for (int _r = 0; _r < MaxRow; ++_r)
         {
             for (int _c = 0; _c < MaxCol; ++_c)
             {
-                rotated[_c, _r] = _array[_r, MaxCol - 1 -_c];
+                rotated[_c, _r] = _array[_r, MaxCol - 1 - _c];
             }
         }
 
@@ -162,13 +164,13 @@ public class Grid2<T> : IEnumerable
         return GetEnumerator();
     }
 
-    public IEnumerator<Vec2> GetEnumerator()
+    public IEnumerator<Grid2Node<T>> GetEnumerator()
     {
         for (int _r = 0; _r < MaxRow; ++_r)
         {
             for (int _c = 0; _c < MaxCol; ++_c)
             {
-                yield return new(_c, _r);
+                yield return new(_array[_r, _c], new(_c, _r));
             }
         }
     }
