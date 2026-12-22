@@ -33,9 +33,8 @@ public static class Map
     private static readonly FrozenDictionary<Dir, Node> _cache =
         new Dictionary<Dir, Node>
         {
-            // [Dir.None] = new Node(Dir.None, new(), ' ', ' '),
-            [Dir.None] = new Node(Dir.None, new(0, 0), '.', '.'),
-            // [Dir.North]=        new(Dir.North,      new( 0, -1), '↑', '^') },
+            [Dir.None] = new Node(Dir.None, new(), '.', '.'),
+            [Dir.North] = new(Dir.North, new(0, -1), '↑', '^'),
             [Dir.NorthEast] = new(Dir.NorthEast, new(1, -1), '↗', _emptySimpleArrow),
             [Dir.East] = new(Dir.East, new(1, 0), '→', '>'),
             [Dir.SouthEast] = new(Dir.SouthEast, new(1, 1), '↘', _emptySimpleArrow),
