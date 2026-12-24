@@ -31,12 +31,43 @@ public class Day09Tests(ITestOutputHelper output) : IDisposable
     [Fact]
     public void PartOneTest1()
     {
-        const string rawInput = @"";
-        const string expectedOutput = "";
+        const string rawInput = @"...#..
+......
+F...F.
+L..7..
+......
+...#..";
+        const string expectedOutput = "290521";
         PartOneTestShared(rawInput, expectedOutput);
     }
 
-/*
+    [Fact]
+    public void PartOneTest2()
+    {
+        const string rawInput = @"F-7
+|#|
+L-J";
+        const string expectedOutput = "50104";
+        PartOneTestShared(rawInput, expectedOutput);
+    }
+
+    [Fact]
+    public void PartOneTest3()
+    {
+        const string rawInput = @"..........
+.|.F..|...
+..|....-..
+...L.F-..J
+L...#...-.
+.....-...|
+..7#L..|..
+|.........
+..||..-.-.
+..........";
+        const string expectedOutput = "1853455";
+        PartOneTestShared(rawInput, expectedOutput);
+    }
+
     [Fact]
     public void PartOneInput()
     {
@@ -49,7 +80,6 @@ public class Day09Tests(ITestOutputHelper output) : IDisposable
 
         Assert.Equal(expectedOutput, output);
     }
-*/
 #endregion
 
 #region Part Two
