@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace AoC.Utils.Math2D;
 
@@ -28,7 +29,12 @@ public class Grid2<T> : IEnumerable<Grid2Node<T>>
 
     public Grid2(T[,] array)
     {
-        _array = array;
+        _array = (T[,])array.Clone();
+    }
+
+    public Grid2(Grid2<T> grid)
+    {
+        _array = (T[,])grid._array.Clone();
     }
 
     public T this[int col, int row]
@@ -119,5 +125,10 @@ public class Grid2<T> : IEnumerable<Grid2Node<T>>
                 yield return new(_array[_r, _c], new(_c, _r));
             }
         }
+    }
+    
+    public IEnumerable<T> Cast()
+    {
+        return _array.Cast<T>();
     }
 }
