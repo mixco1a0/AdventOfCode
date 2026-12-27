@@ -12,6 +12,8 @@ public class Grid2<T> : IEnumerable<Grid2Node<T>>
     public int MaxCol => _array.GetLength(1);
     public int MaxRow => _array.GetLength(0);
 
+    public static Vec2 InvalidIndex => new(-1, -1);
+
     public Grid2()
     {
         _array = new T[1, 1];
