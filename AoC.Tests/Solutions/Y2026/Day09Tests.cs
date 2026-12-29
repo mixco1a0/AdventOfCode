@@ -100,8 +100,30 @@ L...#...-.
     [Fact]
     public void PartTwoTest1()
     {
-        const string rawInput = @"";
-        const string expectedOutput = "";
+        const string rawInput = @"F-7#F7
+L.....
+F..JF.
+L..7..
+F.....
+L-J#LJ";
+        const string expectedOutput = "662985";
+        PartTwoTestShared(rawInput, expectedOutput);
+    }
+
+    [Fact]
+    public void PartTwoTest2()
+    {
+        const string rawInput = @"F7F-.....7
+|||F..|L..
+..||FJL-..
+...LJF-..J
+L..7#L..-7
+F..JF-.F7|
+|F7#L..|||
+|||F...JLJ
+||||..---7
+LJLJL----J";
+        const string expectedOutput = "2663193";
         PartTwoTestShared(rawInput, expectedOutput);
     }
 
