@@ -222,7 +222,51 @@ public class Day09Solution : IDaySolution
 
     private bool GridContainsSubLoops(HashSet<Vec2> subUnknowns)
     {
-        throw new NotImplementedException();
+        foreach (Vec2 subUnknown in subUnknowns)
+        {
+            HashSet<Vec2> visited = [];
+
+            // ignore 
+            char unknownCellValue = _grid?[subUnknown] ?? _obstruction;
+            if (unknownCellValue == _obstruction)
+            {
+                continue;
+            }
+
+            Vec2 curCell = subUnknown;
+            while (true)
+            {
+                char curCellValue = _grid?[curCell] ?? _obstruction;
+                if (curCellValue == _damaged)
+                {
+                    // open loop
+                    curCell = Grid.InvalidIndex;
+                    break;
+                }
+
+                visited.Add(curCell);
+
+                // follow each cell along the path
+                Vec2 prevCell = curCell;
+                foreach (Dir dir in _connections[curCellValue])
+                {
+                    Vec2 nextCell = curCell + Map.Neighbor[dir];
+                    if (!visited.Contains(nextCell))
+                    {
+                        curCell = nextCell;
+                        break;
+                    }
+                }
+
+                // no damaged traces at the end and already visited, this is a loop
+                if (curCell == prevCell)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     private void GuessSubGrid(HashSet<Vec2> subUnknowns)
@@ -322,36 +366,20 @@ public class Day09Solution : IDaySolution
             }
 
             GetGridSubGroup(guessCell, out HashSet<Vec2> subUnknowns);
+            GuessSubGrid(subUnknowns);
         }
     }
-
-    // TOO LOW - 8729483494
+    
     public string SolvePart2(IEnumerableStringInputProvider stringInputProvider)
     {
-        //         const string rawInput = @"############
-        // #F--------7#
-        // #|F...F..-J#
-        // #||##.L..-7#
-        // #||##..---J#
-        // #|L----...7#
-        // #|F----...J#
-        // #|L--..#####
-        // #|F-...#####
-        // #|L--..---7#
-        // #L--------J#
-        // ############";
-        //         IEnumerableStringInputProvider i2 = new InlineInputProvider(rawInput);
-
-        //         InitGrid(stringInputProvider, out Grid grid, out G2U bits, out int maxTraceCount);
-        //         DebugBits = bits;
-        //         HashSet<Vec2> unknowns = LogicFill(ref grid, ref bits);
-        //         Print(grid, "Pre Guess");
-        //         GuessGrid(ref grid, ref bits, unknowns, maxTraceCount);
-        //         Print(grid, "Post Guess");
-        //         return ScoreGrid(grid).ToString();
         InitGrid(stringInputProvider);
-        GuessGrid();
-        Print();
+        while (_grid?.Cast().Any(g => g == _damaged) ?? false)
+        {
+            GuessGrid();
+        }
+        // _printMin = new(0, 0);
+        // _printMax = new(_grid?.MaxCol ?? 0, _grid?.MaxRow ?? 0);
+        // Print();
         return ScoreGrid().ToString();
     }
 }
