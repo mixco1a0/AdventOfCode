@@ -79,8 +79,11 @@ public class Day09Solution : IDaySolution
     private Bits? _bits;
     private int _maxLoopSize = 0;
 
-    private record Path(Vec2 Start, Vec2 End);
-    private readonly HashSet<Path> _paths = [];
+    private Vec2 _printMin = new();
+    private Vec2 _printMax = new();
+
+    // private record Path(Vec2 Start, Vec2 End);
+    // private readonly HashSet<Path> _paths = [];
 
     private void InitGrid(IEnumerableStringInputProvider stringInputProvider)
     {
@@ -186,11 +189,11 @@ public class Day09Solution : IDaySolution
         cur ??= Grid.InvalidIndex;
 
         Console.WriteLine($"| Grid {grid.MaxCol}x{grid.MaxRow}");
-        int startY = 0;
-        for (int y = startY; y < grid.MaxRow; ++y)
+        int startY = _printMin.Y;
+        for (int y = startY; y < _printMax.Y; ++y)
         {
             string row = string.Empty;
-            for (int x = 0; x < grid.MaxCol; ++x)
+            for (int x = _printMin.X; x < _printMax.X; ++x)
             {
                 if (cur.X == x && cur.Y == y)
                 {
@@ -212,16 +215,114 @@ public class Day09Solution : IDaySolution
         return ScoreGrid().ToString();
     }
 
-    private void GeneratePaths()
+    // private void GeneratePaths()
+    // {
+
+    // }
+
+    private bool GridContainsSubLoops(HashSet<Vec2> subUnknowns)
     {
-        
+        throw new NotImplementedException();
+    }
+
+    private void GuessSubGrid(HashSet<Vec2> subUnknowns)
+    {
+        int frameSize = 1;
+        int minX = Math.Max(0, subUnknowns.Min(v => v.X) - frameSize);
+        int maxX = Math.Min(_grid?.MaxCol ?? 0, subUnknowns.Max(v => v.X) + frameSize + 1);
+        int minY = Math.Max(0, subUnknowns.Min(v => v.Y) - frameSize);
+        int maxY = Math.Min(_grid?.MaxRow ?? 0, subUnknowns.Max(v => v.Y) + frameSize + 1);
+
+        Grid gridCopy = new(_grid ?? []);
+        Bits bitsCopy = new(_bits ?? []);
+
+        foreach (Vec2 subUnknown in subUnknowns)
+        {
+            if ((_grid?[subUnknown] ?? _obstruction) != _damaged)
+            {
+                continue;
+            }
+
+            // try slotting the trace into the spot and see what happens
+            foreach (Trace trace in Enum.GetValues<Trace>().Skip(1).SkipLast(1))
+            {
+                // if this trace is possible, force it, and see if there are issues
+                if (((_bits?[subUnknown] ?? 0) & (byte)trace) != 0)
+                {
+                    byte preBits = _bits?[subUnknown] ?? 0;
+
+                    _bits?[subUnknown] = (byte)trace;
+                    _grid?[subUnknown] = _traceToChar[trace];
+                    DeduceGrid(out HashSet<Vec2> _);
+                    if (GridContainsSubLoops(subUnknowns))
+                    {
+                        // this was a failure, and it can not be that trace, reset and remove it from options
+                        preBits &= (byte)((byte)(Trace.EAll) ^ (byte)(trace));
+                    }
+
+                    _grid = new(gridCopy);
+                    _bits = new(bitsCopy);
+                    _bits[subUnknown] = preBits; // in case the trace was pruned from the potential options
+                }
+            }
+
+            // check to see if this spot only supports a single trace
+            if (BitOperations.PopCount(_bits?[subUnknown] ?? 0) == 1)
+            {
+                Trace trace = (Trace)(_bits?[subUnknown] ?? 0);
+                _grid?[subUnknown] = _traceToChar[trace];
+
+                // ripple effect
+                DeduceGrid(out HashSet<Vec2> _);
+
+                // cache of latest grids
+                gridCopy = new(_grid ?? []);
+                bitsCopy = new(_bits ?? []);
+            }
+        }
+    }
+
+    private void GetGridSubGroup(Vec2 origin, out HashSet<Vec2> subUnknowns)
+    {
+        subUnknowns = [];
+        // simple a* to get all of them
+        Queue<Vec2> queue = [];
+        queue.Enqueue(origin);
+        while (queue.Count > 0)
+        {
+            Vec2 curSubGroup = queue.Dequeue();
+            subUnknowns.Add(curSubGroup);
+
+            foreach (Dir dir in Map.Cardinal)
+            {
+                Vec2 next = curSubGroup + Map.Neighbor[dir];
+                if ((_grid?.Contains(next) ?? false) && ((_grid?[next] ?? _obstruction) == _damaged) && !subUnknowns.Contains(next))
+                {
+                    queue.Enqueue(next);
+                }
+            }
+        }
     }
 
     private void GuessGrid()
     {
         DeduceGrid(out HashSet<Vec2> unknownCells);
         Queue<Vec2> guessCells = [];
+        foreach (Vec2 unknownCell in unknownCells)
+        {
+            guessCells.Enqueue(unknownCell);
+        }
 
+        while (guessCells.Count > 0)
+        {
+            Vec2 guessCell = guessCells.Dequeue();
+            if (_grid?[guessCell] != _damaged)
+            {
+                continue;
+            }
+
+            GetGridSubGroup(guessCell, out HashSet<Vec2> subUnknowns);
+        }
     }
 
     // TOO LOW - 8729483494
