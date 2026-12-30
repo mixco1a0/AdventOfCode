@@ -1,6 +1,5 @@
 {
-	"DaySolution Template":
-	{
+	"DaySolution Template": {
 		"prefix": "aocsolidtemplate",
 		"description": "Create a new implementation of IDaySolution",
 		"body": [
@@ -23,7 +22,8 @@
 			"    {",
 			"        return string.Empty;",
 			"    }",
-			"}"
+			"}",
+			""
 		]
 	}
 }
