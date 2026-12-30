@@ -13,7 +13,6 @@
             ],
             "problemMatcher": "$msCompile"
         },
-
         {
             "label": "build release",
             "command": "dotnet",
