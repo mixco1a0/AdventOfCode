@@ -127,7 +127,6 @@ LJLJL----J";
         PartTwoTestShared(rawInput, expectedOutput);
     }
 
-/*
     [Fact]
     public void PartTwoInput()
     {
@@ -140,7 +139,6 @@ LJLJL----J";
 
         Assert.Equal(expectedOutput, output);
     }
-*/
 #endregion
 
     public void Dispose()
