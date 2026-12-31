@@ -232,7 +232,7 @@ public class GridTests
     public void GridVec2Enumerator()
     {
         Grid2<int> grid = new(_rawGrid3x2);
-        IEnumerator<Grid2Node<int>> enumerator = grid.GetEnumerator();
+        IEnumerator<Grid2Iter<int>> enumerator = grid.GetEnumerator();
         
         Assert.True(enumerator.MoveNext());
         Assert.Equal(0, enumerator.Current.Vec2.X);

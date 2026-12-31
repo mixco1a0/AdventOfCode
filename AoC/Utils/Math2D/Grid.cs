@@ -4,9 +4,9 @@ using System.Linq;
 
 namespace AoC.Utils.Math2D;
 
-public record Grid2Node<T>(T Value, Vec2 Vec2);
+public record Grid2Iter<T>(T Value, Vec2 Vec2);
 
-public class Grid2<T> : IEnumerable<Grid2Node<T>>
+public class Grid2<T> : IEnumerable<Grid2Iter<T>>
 {
     protected T[,] _array;
     public int MaxCol => _array.GetLength(1);
@@ -113,12 +113,17 @@ public class Grid2<T> : IEnumerable<Grid2Node<T>>
         }
     }
 
+    public IEnumerable<T> Cast()
+    {
+        return _array.Cast<T>();
+    }
+
     IEnumerator IEnumerable.GetEnumerator()
     {
         return GetEnumerator();
     }
 
-    public IEnumerator<Grid2Node<T>> GetEnumerator()
+    public IEnumerator<Grid2Iter<T>> GetEnumerator()
     {
         for (int _r = 0; _r < MaxRow; ++_r)
         {
@@ -127,10 +132,5 @@ public class Grid2<T> : IEnumerable<Grid2Node<T>>
                 yield return new(_array[_r, _c], new(_c, _r));
             }
         }
-    }
-    
-    public IEnumerable<T> Cast()
-    {
-        return _array.Cast<T>();
     }
 }

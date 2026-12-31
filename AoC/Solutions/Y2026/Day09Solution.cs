@@ -10,7 +10,7 @@ using AoC.Utils.Math2D;
 namespace AoC.Solutions.Y2026;
 
 using Grid = Grid2<char>;
-using GridIter = Grid2Node<char>;
+using GridIter = Grid2Iter<char>;
 using Bits = Grid2<byte>;
 
 public class Day09Solution : IDaySolution
