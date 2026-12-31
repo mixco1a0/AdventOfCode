@@ -17,26 +17,14 @@ public enum Dir : ushort
     SouthEast = South | East,
     SouthWest = South | West,
     NorthWest = North | West,
-    All = North | East | South | West
+    All = North | East | South | West,
 }
 
 public static class Map
 {
-    public static readonly Dir[] Cardinal =
-    [
-        Dir.North,
-        Dir.East,
-        Dir.South,
-        Dir.West
-    ];
+    public static readonly Dir[] Cardinal = [Dir.North, Dir.East, Dir.South, Dir.West];
 
-    public static readonly Dir[] Ordinal =
-    [
-        Dir.NorthEast,
-        Dir.SouthEast,
-        Dir.SouthWest,
-        Dir.NorthWest
-    ];
+    public static readonly Dir[] Ordinal = [Dir.NorthEast, Dir.SouthEast, Dir.SouthWest, Dir.NorthWest];
 
     public static readonly Dir[] All =
     [
@@ -47,7 +35,7 @@ public static class Map
         Dir.South,
         Dir.SouthWest,
         Dir.West,
-        Dir.NorthWest
+        Dir.NorthWest,
     ];
 
     private const char _emptySimpleArrow = '_';
@@ -59,94 +47,93 @@ public static class Map
     /// </summary>
     private record Node(Dir Dir, Vec2 Vec2, char Arrow, char SimpleArrow = _emptySimpleArrow);
 
-    private static readonly FrozenDictionary<Dir, Node> _cache =
-        new Dictionary<Dir, Node>
-        {
-            [Dir.None] = new Node(Dir.None, new(), '.', '.'),
-            [Dir.North] = new(Dir.North, new(0, -1), '↑', '^'),
-            [Dir.NorthEast] = new(Dir.NorthEast, new(1, -1), '↗'),
-            [Dir.East] = new(Dir.East, new(1, 0), '→', '>'),
-            [Dir.SouthEast] = new(Dir.SouthEast, new(1, 1), '↘'),
-            [Dir.South] = new(Dir.South, new(0, 1), '↓', 'v'),
-            [Dir.SouthWest] = new(Dir.SouthWest, new(-1, 1), '↙'),
-            [Dir.West] = new(Dir.West, new(-1, 0), '←', '<'),
-            [Dir.NorthWest] = new(Dir.NorthWest, new(-1, -1), '↖')
-        }.ToFrozenDictionary();
+    private static readonly FrozenDictionary<Dir, Node> _cache = FrozenDictionary.Create<Dir, Node>([
+        new(Dir.None, new Node(Dir.None, new(), '.', '.')),
+        new(Dir.North, new(Dir.North, new(0, -1), '↑', '^')),
+        new(Dir.NorthEast, new(Dir.NorthEast, new(1, -1), '↗')),
+        new(Dir.East, new(Dir.East, new(1, 0), '→', '>')),
+        new(Dir.SouthEast, new(Dir.SouthEast, new(1, 1), '↘')),
+        new(Dir.South, new(Dir.South, new(0, 1), '↓', 'v')),
+        new(Dir.SouthWest, new(Dir.SouthWest, new(-1, 1), '↙')),
+        new(Dir.West, new(Dir.West, new(-1, 0), '←', '<')),
+        new(Dir.NorthWest, new(Dir.NorthWest, new(-1, -1), '↖')),
+    ]);
 
-    public static readonly FrozenDictionary<Dir, Vec2> Neighbor = _cache.ToFrozenDictionary(p => p.Key, p => p.Value.Vec2);
-    public static readonly FrozenDictionary<Dir, char> Arrow = _cache.ToFrozenDictionary(p => p.Key, p => p.Value.Arrow);
-    public static readonly FrozenDictionary<Dir, char> SimpleArrow = _cache.Where(p => p.Value.SimpleArrow != _emptySimpleArrow)
-                                                                        .ToFrozenDictionary(p => p.Key, p => p.Value.SimpleArrow);
-    public static readonly FrozenDictionary<char, Dir> SimpleArrowFlipped = _cache.Where(p => p.Value.SimpleArrow != _emptySimpleArrow)
-                                                                        .ToFrozenDictionary(p => p.Value.SimpleArrow, p => p.Key);
+    public static readonly FrozenDictionary<Dir, Vec2> Neighbor = _cache.ToFrozenDictionary(
+        iter => iter.Key,
+        iter => iter.Value.Vec2
+    );
 
-    public static readonly FrozenDictionary<Dir, Dir> RotateCW45 =
-        new Dictionary<Dir, Dir>
-        {
-            [Dir.None] = Dir.None,
-            [Dir.North] = Dir.NorthEast,
-            [Dir.NorthEast] = Dir.East,
-            [Dir.East] = Dir.SouthEast,
-            [Dir.SouthEast] = Dir.South,
-            [Dir.South] = Dir.SouthWest,
-            [Dir.SouthWest] = Dir.West,
-            [Dir.West] = Dir.NorthWest,
-            [Dir.NorthWest] = Dir.North
-        }.ToFrozenDictionary();
+    public static readonly FrozenDictionary<Dir, char> Arrow = _cache.ToFrozenDictionary(
+        iter => iter.Key,
+        iter => iter.Value.Arrow
+    );
 
-    public static readonly FrozenDictionary<Dir, Dir> RotateCW90 =
-        new Dictionary<Dir, Dir>
-        {
-            [Dir.None] = Dir.None,
-            [Dir.North] = Dir.East,
-            [Dir.NorthEast] = Dir.SouthEast,
-            [Dir.East] = Dir.South,
-            [Dir.SouthEast] = Dir.SouthWest,
-            [Dir.South] = Dir.West,
-            [Dir.SouthWest] = Dir.NorthWest,
-            [Dir.West] = Dir.North,
-            [Dir.NorthWest] = Dir.NorthEast
-        }.ToFrozenDictionary();
+    public static readonly FrozenDictionary<Dir, char> SimpleArrow = _cache
+        .Where(p => p.Value.SimpleArrow != _emptySimpleArrow)
+        .ToFrozenDictionary(p => p.Key, p => p.Value.SimpleArrow);
 
-    public static readonly FrozenDictionary<Dir, Dir> RotateCW180 =
-        new Dictionary<Dir, Dir>
-        {
-            [Dir.None] = Dir.None,
-            [Dir.North] = Dir.South,
-            [Dir.NorthEast] = Dir.SouthWest,
-            [Dir.East] = Dir.West,
-            [Dir.SouthEast] = Dir.NorthWest,
-            [Dir.South] = Dir.North,
-            [Dir.SouthWest] = Dir.NorthEast,
-            [Dir.West] = Dir.East,
-            [Dir.NorthWest] = Dir.SouthEast
-        }.ToFrozenDictionary();
+    public static readonly FrozenDictionary<char, Dir> SimpleArrowFlipped = _cache
+        .Where(p => p.Value.SimpleArrow != _emptySimpleArrow)
+        .ToFrozenDictionary(p => p.Value.SimpleArrow, p => p.Key);
 
-    public static readonly FrozenDictionary<Dir, Dir> RotateCCW45 =
-        new Dictionary<Dir, Dir>
-        {
-            [Dir.None] = Dir.None,
-            [Dir.North] = Dir.NorthWest,
-            [Dir.NorthEast] = Dir.North,
-            [Dir.East] = Dir.NorthEast,
-            [Dir.SouthEast] = Dir.East,
-            [Dir.South] = Dir.SouthEast,
-            [Dir.SouthWest] = Dir.South,
-            [Dir.West] = Dir.SouthWest,
-            [Dir.NorthWest] = Dir.West
-        }.ToFrozenDictionary();
+    public static readonly FrozenDictionary<Dir, Dir> RotateCW45 = FrozenDictionary.Create<Dir, Dir>([
+        new(Dir.None, Dir.None),
+        new(Dir.North, Dir.NorthEast),
+        new(Dir.NorthEast, Dir.East),
+        new(Dir.East, Dir.SouthEast),
+        new(Dir.SouthEast, Dir.South),
+        new(Dir.South, Dir.SouthWest),
+        new(Dir.SouthWest, Dir.West),
+        new(Dir.West, Dir.NorthWest),
+        new(Dir.NorthWest, Dir.North),
+    ]);
 
-    public static readonly FrozenDictionary<Dir, Dir> RotateCCW90 =
-        new Dictionary<Dir, Dir>
-        {
-            [Dir.None] = Dir.None,
-            [Dir.North] = Dir.West,
-            [Dir.NorthEast] = Dir.NorthWest,
-            [Dir.East] = Dir.North,
-            [Dir.SouthEast] = Dir.NorthEast,
-            [Dir.South] = Dir.East,
-            [Dir.SouthWest] = Dir.SouthEast,
-            [Dir.West] = Dir.South,
-            [Dir.NorthWest] = Dir.SouthWest
-        }.ToFrozenDictionary();
+    public static readonly FrozenDictionary<Dir, Dir> RotateCW90 = FrozenDictionary.Create<Dir, Dir>([
+        new(Dir.None, Dir.None),
+        new(Dir.North, Dir.East),
+        new(Dir.NorthEast, Dir.SouthEast),
+        new(Dir.East, Dir.South),
+        new(Dir.SouthEast, Dir.SouthWest),
+        new(Dir.South, Dir.West),
+        new(Dir.SouthWest, Dir.NorthWest),
+        new(Dir.West, Dir.North),
+        new(Dir.NorthWest, Dir.NorthEast),
+    ]);
+
+    public static readonly FrozenDictionary<Dir, Dir> RotateCW180 = FrozenDictionary.Create<Dir, Dir>([
+        new(Dir.None, Dir.None),
+        new(Dir.North, Dir.South),
+        new(Dir.NorthEast, Dir.SouthWest),
+        new(Dir.East, Dir.West),
+        new(Dir.SouthEast, Dir.NorthWest),
+        new(Dir.South, Dir.North),
+        new(Dir.SouthWest, Dir.NorthEast),
+        new(Dir.West, Dir.East),
+        new(Dir.NorthWest, Dir.SouthEast),
+    ]);
+
+    public static readonly FrozenDictionary<Dir, Dir> RotateCCW45 = FrozenDictionary.Create<Dir, Dir>([
+        new(Dir.None, Dir.None),
+        new(Dir.North, Dir.NorthWest),
+        new(Dir.NorthEast, Dir.North),
+        new(Dir.East, Dir.NorthEast),
+        new(Dir.SouthEast, Dir.East),
+        new(Dir.South, Dir.SouthEast),
+        new(Dir.SouthWest, Dir.South),
+        new(Dir.West, Dir.SouthWest),
+        new(Dir.NorthWest, Dir.West),
+    ]);
+
+    public static readonly FrozenDictionary<Dir, Dir> RotateCCW90 = FrozenDictionary.Create<Dir, Dir>([
+        new(Dir.None, Dir.None),
+        new(Dir.North, Dir.West),
+        new(Dir.NorthEast, Dir.NorthWest),
+        new(Dir.East, Dir.North),
+        new(Dir.SouthEast, Dir.NorthEast),
+        new(Dir.South, Dir.East),
+        new(Dir.SouthWest, Dir.SouthEast),
+        new(Dir.West, Dir.South),
+        new(Dir.NorthWest, Dir.SouthWest),
+    ]);
 }
