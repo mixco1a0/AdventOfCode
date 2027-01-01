@@ -5,7 +5,7 @@ using AoC.Utils.Math3D;
 namespace AoC.Core.Input;
 
 /*
-public class EnumerableVec3SampleInputProvider(IEnumerableStringInputProvider stringInputProvider)
+public class EnumerableVec3CustomInputProvider(IEnumerableStringInputProvider stringInputProvider)
     : EnumerableVec3InputProvider(stringInputProvider, "")
 {
     protected override Vec3 Parse(string input)

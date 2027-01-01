@@ -6,12 +6,10 @@ namespace AoC.Core.Input;
 public abstract class ObjectInputProvider<T>(IEnumerableStringInputProvider stringInputProvider) : IInputProvider<T>
 {
     private readonly IEnumerableStringInputProvider _stringInputProvider = stringInputProvider;
-    private T? _object = default;
 
     public T GetInput()
     {
-        _object ??= Parse(_stringInputProvider.GetInput());
-        return _object;
+        return Parse(_stringInputProvider.GetInput());
     }
 
     protected abstract T Parse(IEnumerable<string> input);

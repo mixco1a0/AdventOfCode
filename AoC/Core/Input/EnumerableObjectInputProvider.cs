@@ -8,15 +8,10 @@ public abstract class EnumerableObjectInputProvider<T>(IEnumerableStringInputPro
     : IEnumerableInputProvider<T>
 {
     private readonly IEnumerableStringInputProvider _stringInputProvider = stringInputProvider;
-    private IEnumerable<T> _objects = [];
 
     public IEnumerable<T> GetInput()
     {
-        if (!_objects.Any())
-        {
-            _objects = _stringInputProvider.GetInput().Select(Parse);
-        }
-        return _objects;
+        return _stringInputProvider.GetInput().Select(Parse);
     }
 
     protected abstract T Parse(string input);

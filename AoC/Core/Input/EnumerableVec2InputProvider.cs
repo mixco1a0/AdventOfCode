@@ -5,7 +5,7 @@ using AoC.Utils.Math2D;
 namespace AoC.Core.Input;
 
 /*
-public class EnumerableVec2SampleInputProvider(IEnumerableStringInputProvider stringInputProvider)
+public class EnumerableVec2CustomInputProvider(IEnumerableStringInputProvider stringInputProvider)
     : EnumerableVec2InputProvider(stringInputProvider, "")
 {
     protected override Vec2 Parse(string input)
