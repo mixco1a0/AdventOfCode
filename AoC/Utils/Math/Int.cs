@@ -1,11 +1,13 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 
 namespace AoC.Utils.Math;
 
 public static class Int
 {
-#region int functions
+    #region int functions
     /// <summary>
     /// Return the positive modulo using provided values
     /// </summary>
@@ -40,5 +42,32 @@ public static class Int
         string[] split = String.Split(input, seperator);
         return split.Where(s => int.TryParse(s, out int result)).Select(int.Parse);
     }
-#endregion
+    #endregion
+}
+
+public sealed class IntArrayComparer : IEqualityComparer<int[]>
+{
+    public static IntArrayComparer Default { get; } = new();
+
+    public bool Equals(int[]? x, int[]? y)
+    {
+        if (ReferenceEquals(x, y))
+        {
+            return true;
+        }
+
+        if (x is null || y is null)
+        {
+            return false;
+        }
+
+        return x.AsSpan().SequenceEqual(y);
+    }
+
+    public int GetHashCode(int[] obj)
+    {
+        var hash = new HashCode();
+        hash.AddBytes(MemoryMarshal.AsBytes(obj.AsSpan()));
+        return hash.ToHashCode();
+    }
 }

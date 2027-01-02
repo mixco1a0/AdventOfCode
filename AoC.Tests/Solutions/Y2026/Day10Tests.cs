@@ -93,25 +93,48 @@ public class Day10Tests(ITestOutputHelper output) : IDisposable
     [Fact]
     public void PartTwoTest1()
     {
-        const string rawInput = @"";
-        const string expectedOutput = "";
+        const string rawInput =
+            @"###################
+#@#...#@....#@....#
+#.#.#.#.###.#.#####
+#...#.#.#.#.#.#...#
+#.#####.#.#.#.#.#.#
+#....S#...#S#...#S#
+###################
+
+#########################
+#@..#.#@....#@..#.#@....#
+#.###.#.#####.#.#.#####.#
+#.....#.#...#.#.#.#.#...#
+#####.#.#.###.###.#.#.###
+#....S#....S#....S#....S#
+#########################
+
+#########################
+#@..#...#@....#.#@......#
+#.#.#.#.#.#####.#.#.#####
+#.#...#.#.#.....#.#.....#
+#.#######.#.###.#.#####.#
+#...#...#.#...#.#.#...#.#
+#.#.#.###.###.#.#.###.#.#
+#.#....S#.....#S#...#..S#
+#########################";
+        const string expectedOutput = "11424";
         PartTwoTestShared(rawInput, expectedOutput);
     }
 
-    /*
-        [Fact]
-        public void PartTwoInput()
-        {
-            IEnumerableStringInputProvider stringInputProvider = InputService.GetInputProvider(_year, _day);
-            Day10Solution daySolution = new();
-            string output = daySolution.SolvePart2(stringInputProvider);
-    
-            string expectedOutput = OutputService.GetOutput(_year, _day, 2);
-            Assert.False(string.IsNullOrEmpty(expectedOutput));
-    
-            Assert.Equal(expectedOutput, output);
-        }
-    */
+    [Fact]
+    public void PartTwoInput()
+    {
+        IEnumerableStringInputProvider stringInputProvider = InputService.GetInputProvider(_year, _day);
+        Day10Solution daySolution = new();
+        string output = daySolution.SolvePart2(stringInputProvider);
+
+        string expectedOutput = OutputService.GetOutput(_year, _day, 2);
+        Assert.False(string.IsNullOrEmpty(expectedOutput));
+
+        Assert.Equal(expectedOutput, output);
+    }
     #endregion
 
     public void Dispose()
